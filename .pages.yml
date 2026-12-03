@@ -1,12 +1,8 @@
+
 settings:
   content:
     merge: true
 
-media:
-  - name: portfolio-images
-    label: Portfolio Images
-    input: public/uploads/images
-    output: /uploads/images
 media:
   - name: portfolio-images
     label: Portfolio Images
@@ -27,6 +23,16 @@ media:
       - document
     extensions:
       - pdf
+    rename: safe
+
+  - name: portfolio-videos
+    label: Portfolio Videos
+    input: public/uploads/videos
+    output: /uploads/videos
+    categories:
+      - video
+    extensions:
+      - mp4
     rename: safe
 
 content:
@@ -91,24 +97,21 @@ content:
         label: Training Disclaimer
         type: text
 
-      - name: contact
-        label: Contact Details
+      - name: contactLinks
+        label: Contact Links
         type: object
+        list: true
         fields:
-          - name: email
-            label: Email
+          - name: title
+            label: Contact Title
             type: string
 
-          - name: phone
-            label: Phone
+          - name: url
+            label: Contact URL
             type: string
 
-          - name: linkedin
-            label: LinkedIn
-            type: string
-
-          - name: behance
-            label: Behance
+          - name: icon
+            label: Icon Name
             type: string
 
       - name: sourcePdf
@@ -246,3 +249,24 @@ content:
       - name: docGroup
         label: Documentation Group
         type: string
+
+  - name: videos
+    label: Project Videos
+    type: file
+    path: src/content/videos.json
+    format: json
+    list: true
+    fields:
+      - name: id
+        label: Video ID
+        type: string
+
+      - name: title
+        label: Video Title
+        type: string
+
+      - name: video
+        label: MP4 Video File
+        type: file
+        options:
+          media: portfolio-videos

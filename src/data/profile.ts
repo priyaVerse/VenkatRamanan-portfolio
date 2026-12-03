@@ -1,15 +1,14 @@
 
 import profileData from '../content/profile.json';
 
-type ContactDetails = {
-  email: string;
-  phone: string;
-  linkedin: string;
-  behance: string;
+export type ContactLink = {
+  title: string;
+  url: string;
+  icon: string;
 };
 
-type ProfileData = typeof profileData & {
-  contact?: ContactDetails;
+type ProfileData = Omit<typeof profileData, 'contact'> & {
+  contactLinks: ContactLink[];
 };
 
 export const profile = profileData as ProfileData;

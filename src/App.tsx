@@ -12,6 +12,7 @@ import Coordination from './sections/Coordination';
 import VisPlanning from './sections/VisPlanning';
 import Contact from './sections/Contact';
 import { installPrintHooks } from './lib/print';
+import VideoGallery from './sections/VideoGallery';
 
 const nav: NavItem[] = [
   { id: 'cover', no: '01', label: 'Cover' },
@@ -23,7 +24,8 @@ const nav: NavItem[] = [
   { id: 'documentation', no: '07', label: 'Documentation' },
   { id: 'coordination', no: '08', label: 'Coordination' },
   { id: 'visualization', no: '09', label: 'Visualization' },
-  { id: 'contact', no: '10', label: 'Contact' },
+  { id: 'project-videos', no: '10', label: 'Project Videos' },
+  { id: 'contact', no: '11', label: 'Contact' },
 ];
 
 export default function App() {
@@ -44,6 +46,7 @@ export default function App() {
         <Documentation />
         <Coordination />
         <VisPlanning />
+        <VideoGallery />
         <Contact />
       </main>
       <Footer />

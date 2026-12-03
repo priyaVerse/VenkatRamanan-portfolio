@@ -1,49 +1,79 @@
-import { Link2, Mail, Phone } from 'lucide-react';
+
+import {
+  Mail,
+  Phone,
+  Linkedin,
+  FileText,
+  FolderOpen,
+  Link2,
+  Globe,
+} from 'lucide-react';
+
 import type { ReactNode } from 'react';
 import { profile } from '../data/profile';
 
+const iconMap: Record<string, ReactNode> = {
+  Mail: <Mail size={18} />,
+  Phone: <Phone size={18} />,
+  Linkedin: <Linkedin size={18} />,
+  FileText: <FileText size={18} />,
+  FolderOpen: <FolderOpen size={18} />,
+  Link2: <Link2 size={18} />,
+  Globe: <Globe size={18} />,
+};
+
 interface RowProps {
-  icon: ReactNode;
-  label: string;
-  value: string;
-  href?: string;
-  external?: boolean;
+  title: string;
+  url: string;
+  icon: string;
 }
 
-function Row({ icon, label, value, href, external }: RowProps) {
-  const filled = value.trim().length > 0;
+function Row({ title, url, icon }: RowProps) {
+  const filled = url.trim().length > 0;
+  const isExternal = url.startsWith('https://') || url.startsWith('http://');
+  const displayValue = url
+    .replace(/^mailto:/, '')
+    .replace(/^tel:/, '')
+    .replace(/^https?:\/\/(www\.)?/, '');
+
   return (
     <li className="grid grid-cols-[28px_120px_1fr] items-center gap-3 border-t border-line py-5">
       <span className="text-clay" aria-hidden>
-        {icon}
+        {iconMap[icon] ?? <Link2 size={18} />}
       </span>
-      <span className="label text-muted">{label}</span>
-      {filled && href ? (
-        <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="break-all text-base font-medium text-ink underline-offset-4 hover:text-clay hover:underline md:text-lg">
-          {value.replace(/^https?:\/\/(www\.)?/, '')}
+
+      <span className="label text-muted">{title}</span>
+
+      {filled ? (
+        <a
+          href={url}
+          {...(isExternal
+            ? { target: '_blank', rel: 'noopener noreferrer' }
+            : {})}
+          className="break-all text-base font-medium text-ink underline-offset-4 hover:text-clay hover:underline md:text-lg"
+        >
+          {displayValue}
         </a>
       ) : (
-        <span className="text-base text-muted/80 md:text-lg">To be added</span>
+        <span className="text-base text-muted/80 md:text-lg">
+          To be added
+        </span>
       )}
     </li>
   );
 }
 
-/** Contact details. Fields come from src/data/profile.ts; empty fields show a neutral placeholder. */
 export default function ContactInfo() {
-    const c = {
-  email: profile.contact?.email ?? '',
-  phone: profile.contact?.phone ?? '',
-  linkedin: profile.contact?.linkedin ?? '',
-  behance: profile.contact?.behance ?? '',
-};
-    const tel = c.phone.replace(/[^+\d]/g, '');
   return (
     <ul className="border-b border-line">
-      <Row icon={<Mail size={18} />} label="Email" value={c.email} href={`mailto:${c.email}`} />
-      <Row icon={<Phone size={18} />} label="Phone" value={c.phone} href={`tel:${tel}`} />
-      <Row icon={<Link2 size={18} />} label="LinkedIn" value={c.linkedin} href={c.linkedin} external />
-      <Row icon={<Link2 size={18} />} label="Behance" value={c.behance} href={c.behance} external />
+      {profile.contactLinks.map((item, index) => (
+        <Row
+          key={`${item.title}-${index}`}
+          title={item.title}
+          url={item.url}
+          icon={item.icon}
+        />
+      ))}
     </ul>
   );
 }
