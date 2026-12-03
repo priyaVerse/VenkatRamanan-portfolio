@@ -16,11 +16,32 @@
   "aboutParagraphOne": "I hold a BE in Civil Engineering from Kumaraguru College of Technology and trained in BIM at Pumo Technovation, Coimbatore and Dubai. The work in this portfolio comes from that training: an office building modeled and documented in Autodesk Revit across architecture, structure and MEP, reviewed in Navisworks, visualized as renders, with a separate Primavera P6 scheduling exercise.",
   "aboutParagraphTwo": "I am most interested in BIM modeling, multidisciplinary coordination and clear technical documentation.",
   "trainingDisclaimer": "Disclaimer :\nTraining, not professional work. Every project shown here was produced during BIM training. No client or employer projects are claimed.",
-  "contact": {
-    "email": "venkatramanan464@gmail.com",
-    "phone": "7540034871",
-    "linkedin": "https://www.linkedin.com/in/venkatramananbim13062003/",
-    "behance": "https://drive.google.com/file/d/1SaVTVU_FRdZepPIzdhSeIIj3VelIznNh/view?usp=drive_link"
+ "contactLinks": [
+  {
+    "title": "Email",
+    "url": "mailto:venkatramanan464@gmail.com",
+    "icon": "Mail"
   },
+  {
+    "title": "Phone",
+    "url": "tel:7540034871",
+    "icon": "Phone"
+  },
+  {
+    "title": "LinkedIn",
+    "url": "https://www.linkedin.com/in/venkatramananbim13062003/",
+    "icon": "Linkedin"
+  },
+  {
+    "title": "CV",
+    "url": "",
+    "icon": "FileText"
+  },
+  {
+    "title": "Project File",
+    "url": "",
+    "icon": "FolderOpen"
+  }
+],
   "sourcePdf": "pdf/bim-drawings.pdf"
 }
