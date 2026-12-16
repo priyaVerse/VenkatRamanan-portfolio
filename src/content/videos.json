@@ -1,7 +1,13 @@
+
 [
   {
     "id": "test-video",
     "title": "Test Project Walkthrough",
     "video": "/uploads/videos/divya.mp4"
+  },
+  {
+    "id": "google-drive-test",
+    "title": "Google Drive Video Test",
+    "googleDriveUrl": "https://drive.google.com/file/d/1KgmyUR5m4t63t4-g_B-rAOVtoMFVs3qP/view?usp=drive_link"
   }
 ]
