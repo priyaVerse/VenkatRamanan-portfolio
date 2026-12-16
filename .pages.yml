@@ -270,3 +270,7 @@ content:
         type: file
         options:
           media: portfolio-videos
+
+      - name: googleDriveUrl
+        label: Google Drive Video Link
+        type: string
