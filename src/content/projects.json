@@ -116,7 +116,7 @@
       "Façade, entrance, side and aerial renders",
       "P6 Gantt and WBS screenshots"
     ],
-    "roleType": "Training project",
+    "roleType": "Pretraining",
     "roleNote": "The Primavera P6 schedule is a separate training exercise and is not the programme for the office building.",
     "heroId": "render-01"
   }
