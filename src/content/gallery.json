@@ -67,7 +67,7 @@
   },
   {
     "id": "arch-3d-02",
-    "image": "/assets/architecture/arch-3d-02.jpg",
+    "image": "/uploads/images/screenshot-2026-12-21-215316.png",
     "title": "Revit 3D view — rear block",
     "caption": "Opposite corner showing the stepped masses, rooftop structures and landscaping.",
     "discipline": "Architecture",
@@ -78,7 +78,7 @@
   },
   {
     "id": "arch-roof-plan",
-    "image": "/assets/architecture/arch-roof-plan.jpg",
+    "image": "/uploads/images/screenshot-2026-12-21-215508.png",
     "title": "Roof and site plan view",
     "caption": "Top view of roof, rooftop structures, landscaping and site boundary.",
     "discipline": "Architecture",
@@ -89,7 +89,7 @@
   },
   {
     "id": "arch-elevation",
-    "image": "/assets/architecture/arch-elevation.jpg",
+    "image": "/uploads/images/screenshot-2026-12-21-215623.png",
     "title": "Front elevation",
     "caption": "Elevation with feature wall, curtain-wall grid and entrance portal.",
     "discipline": "Architecture",
