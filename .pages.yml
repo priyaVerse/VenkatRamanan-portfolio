@@ -6,8 +6,8 @@ settings:
 media:
   - name: portfolio-images
     label: Portfolio Images
-    input: public/uploads/images
-    output: /uploads/images
+    input: public
+    output: /
     extensions:
       - jpg
       - jpeg
@@ -224,6 +224,7 @@ content:
         type: image
         options:
           media: portfolio-images
+          path: public/uploads/images
 
       - name: title
         label: Image Title
